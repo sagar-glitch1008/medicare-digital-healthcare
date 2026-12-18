@@ -1,0 +1,599 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0879d9">
+<title>MediCare – Digital Healthcare</title>
+<style>
+:root {
+  --blue:#0879d9;
+  --dark:#073b70;
+  --light:#eaf5ff;
+  --white:#fff;
+  --text:#19334d;
+  --muted:#6c8195;
+  --green:#159b69;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ font-family:Arial,sans-serif;
+ background:#f5f9fd;color:var(--text);
+ line-height:1.6;
+}
+header{
+ background:white;padding:14px 6%;
+ display:flex;align-items:center;
+ justify-content:space-between;
+ position:sticky;top:0;z-index:10;
+ box-shadow:0 2px 12px #163b5c12;
+}
+.logo{font-size:23px;font-weight:bold;color:var(--blue)}
+.logo span{color:var(--dark)}
+nav{display:flex;gap:20px;align-items:center}
+nav a{text-decoration:none;color:var(--text);font-weight:600;font-size:14px}
+button,.btn{
+ background:var(--blue);color:white;border:0;
+ padding:12px 19px;border-radius:9px;
+ cursor:pointer;font-weight:bold;text-decoration:none;
+ display:inline-block;
+}
+button:hover,.btn:hover{background:var(--dark)}
+.outline{background:white;color:var(--blue);border:1px solid var(--blue)}
+section{padding:65px 6%}
+.hero{
+ background:linear-gradient(120deg,#e6f4ff,#f7fbff);
+ display:grid;grid-template-columns:1.2fr 1fr;
+ align-items:center;gap:35px;min-height:440px;
+}
+.hero h1{font-size:clamp(35px,5vw,55px);line-height:1.15;color:var(--dark)}
+.hero h1 span{color:var(--blue)}
+.hero p{color:var(--muted);margin:18px 0;font-size:17px}
+.hero img{width:100%;max-height:350px;object-fit:cover;border-radius:22px}
+.search{
+ display:flex;background:white;padding:9px;
+ border-radius:12px;gap:8px;max-width:600px;
+ box-shadow:0 5px 25px #123c6012;
+}
+.search input{flex:1;min-width:0;border:0;outline:0;padding:10px}
+.heading{text-align:center;margin-bottom:30px}
+.heading h2{font-size:30px;color:var(--dark)}
+.heading p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{
+ background:white;padding:20px;border-radius:15px;
+ box-shadow:0 5px 20px #123c600c;
+}
+.service{text-align:center;cursor:pointer;border:1px solid #edf2f7}
+.service .emoji{font-size:35px}
+.service h3{margin-top:8px;color:var(--dark)}
+.doctor img{
+ width:100%;height:190px;object-fit:cover;
+ border-radius:11px;
+}
+.doctor h3{margin-top:12px;color:var(--dark)}
+.doctor p{font-size:14px;color:var(--muted)}
+.price{color:var(--green);font-weight:bold;margin:8px 0}
+.status{color:var(--green);font-size:13px;font-weight:bold}
+.doctor button{margin-top:12px;width:100%}
+.form-card{
+ max-width:650px;margin:auto;background:white;
+ padding:27px;border-radius:16px;
+ box-shadow:0 5px 25px #123c6010;
+}
+form{display:grid;gap:13px}
+label{font-size:14px;font-weight:bold}
+input,select,textarea{
+ width:100%;padding:13px;border:1px solid #dce5ee;
+ border-radius:8px;font:inherit;outline-color:var(--blue);
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.notice{
+ background:#e8f5ff;padding:13px;border-radius:9px;
+ color:var(--dark);font-size:13px;margin:15px 0;
+}
+.hidden{display:none!important}
+#confirmation{
+ background:#e8fff3;border:1px solid #b7ead0;
+ padding:20px;border-radius:12px;margin-top:18px;
+}
+.appointment{
+ background:white;padding:17px;border-radius:12px;
+ margin:12px 0;border-left:4px solid var(--blue);
+}
+footer{background:#073b70;color:white;padding:40px 6%;text-align:center}
+footer a{color:white}
+#authArea{display:flex;gap:8px;align-items:center}
+.small{font-size:13px;color:var(--muted)}
+@media(max-width:850px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ nav{gap:10px;flex-wrap:wrap}
+}
+@media(max-width:600px){
+ header{padding:12px 4%;flex-wrap:wrap;gap:10px}
+ nav{order:3;width:100%;justify-content:center}
+ nav a{font-size:12px}
+ #authArea{margin-left:auto}
+ .hero{grid-template-columns:1fr;padding:45px 5%}
+ .hero img{max-height:230px}
+ section{padding:45px 5%}
+ .grid{grid-template-columns:1fr 1fr;gap:10px}
+ .card{padding:12px}
+ .doctor img{height:135px}
+ .form-row{grid-template-columns:1fr}
+ .search{flex-wrap:wrap}
+ .search input{width:100%;flex-basis:100%}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">✚ Medi<span>Care</span></div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#services">Services</a>
+  <a href="#doctors">Doctors</a>
+  <a href="#booking">Book</a>
+  <a href="#contact">Contact</a>
+ </nav>
+ <div id="authArea">
+  <button onclick="showAuth()">Login</button>
+ </div>
+</header>
+
+<section class="hero" id="home">
+ <div>
+  <h1>Your Health,<br><span>Our Priority.</span></h1>
+  <p>Find trusted healthcare professionals and book your medical appointments easily, anytime and anywhere.</p>
+  <div class="search">
+   <input id="searchInput" placeholder="Search doctors or specializations...">
+   <button onclick="searchDoctors()">Search</button>
+  </div>
+  <br>
+  <a class="btn" href="#booking">Book Appointment →</a>
+ </div>
+ <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=900" alt="Healthcare professional">
+</section>
+
+<section id="services">
+ <div class="heading">
+  <h2>Our Medical Services</h2>
+  <p>Healthcare services for your entire family</p>
+ </div>
+ <div class="grid" id="servicesGrid"></div>
+</section>
+
+<section id="doctors">
+ <div class="heading">
+  <h2>Meet Our Doctors</h2>
+  <p>Explore our sample doctor profiles and availability</p>
+ </div>
+ <div class="grid" id="doctorGrid"></div>
+</section>
+
+<section id="booking">
+ <div class="heading">
+  <h2>Book Your Appointment</h2>
+  <p>Choose a doctor and schedule your visit</p>
+ </div>
+ <div class="form-card">
+  <form id="bookingForm">
+   <div>
+    <label>Select Doctor</label>
+    <select id="doctorSelect" required>
+     <option value="">Choose a doctor</option>
+    </select>
+   </div>
+   <div class="form-row">
+    <div>
+     <label>Appointment Date</label>
+     <input type="date" id="appointmentDate" required>
+    </div>
+    <div>
+     <label>Available Time</label>
+     <select id="appointmentTime" required>
+      <option value="">Select time</option>
+     </select>
+    </div>
+   </div>
+   <div>
+    <label>Patient Name</label>
+    <input id="patientName" placeholder="Enter your full name" required>
+   </div>
+   <div class="form-row">
+    <div>
+     <label>Phone Number</label>
+     <input id="patientPhone" type="tel" pattern="[0-9+ ]{10,15}" placeholder="Phone number" required>
+    </div>
+    <div>
+     <label>Email</label>
+     <input id="patientEmail" type="email" placeholder="Email address" required>
+    </div>
+   </div>
+   <div>
+    <label>Consultation Type</label>
+    <select id="consultationType">
+     <option>In-person consultation</option>
+     <option>Online consultation</option>
+    </select>
+   </div>
+   <div>
+    <label>Reason for Visit</label>
+    <textarea id="reason" rows="3" placeholder="Briefly describe your reason for visiting"></textarea>
+   </div>
+   <div class="notice">Please arrive on time. This is an appointment request, not an emergency medical service.</div>
+   <button type="submit">Confirm Appointment</button>
+  </form>
+  <div id="confirmation" class="hidden"></div>
+ </div>
+</section>
+
+<section id="account">
+ <div class="heading">
+  <h2>My Appointments</h2>
+  <p>View or cancel your appointment requests</p>
+ </div>
+ <div class="form-card">
+  <div id="profileInfo">Please log in to view your appointments.</div>
+  <div id="appointmentHistory"></div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="heading">
+  <h2>Contact & Support</h2>
+  <p>We are here to help</p>
+ </div>
+ <div class="form-card">
+  <p><b>✉ Email:</b> support@medicare.example</p>
+  <p><b>☎ Phone:</b> +91 00000 00000</p>
+  <p><b>📍 Address:</b> Add your clinic address here</p>
+  <p class="small">Replace these sample contact details with your actual support information.</p>
+ </div>
+</section>
+
+<footer>
+ <h2>✚ MediCare – Digital Healthcare</h2>
+ <p>Your Health, Our Priority.</p>
+ <p>© 2026 MediCare. All rights reserved.</p>
+ <p class="small">Demo website. Sample doctors and fees are not real medical listings.</p>
+</footer>
+
+<!-- Login and registration dialog -->
+<div id="authDialog" class="hidden" style="position:fixed;inset:0;background:#001b35aa;z-index:30;display:flex;align-items:center;justify-content:center;padding:18px">
+ <div class="form-card" style="width:100%">
+  <h2 id="authTitle">Patient Login</h2>
+  <form id="authForm">
+   <div id="authNameField" class="hidden">
+    <label>Full Name</label>
+    <input id="authName" placeholder="Your name">
+   </div>
+   <div>
+    <label>Email</label>
+    <input id="authEmail" type="email" required placeholder="Email">
+   </div>
+   <div>
+    <label>Password</label>
+    <input id="authPassword" type="password" required minlength="6" placeholder="Minimum 6 characters">
+   </div>
+   <button id="authSubmit">Login</button>
+  </form>
+  <p id="authMessage" class="small"></p>
+  <p style="margin-top:12px">
+   <a href="#" onclick="toggleAuthMode();return false">Register / Switch login mode</a>
+  </p>
+  <button class="outline" style="margin-top:12px" onclick="closeAuth()">Close</button>
+ </div>
+</div>
+
+<script type="module">
+// ==========================================
+// FIREBASE CONFIGURATION
+// Replace these values with your Firebase
+// project's own web app configuration.
+// ==========================================
+import { initializeApp } from
+ "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import {
+ getAuth,onAuthStateChanged,createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,signOut,updateProfile
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import {
+ getFirestore,collection,addDoc,getDocs,query,
+ where,doc,updateDoc,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "YOUR_API_KEY",
+ authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+ projectId: "YOUR_PROJECT_ID",
+ storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
+ messagingSenderId: "YOUR_SENDER_ID",
+ appId: "YOUR_APP_ID"
+};
+
+let auth=null,db=null,user=null;
+let firebaseReady=false;
+
+try {
+ if(firebaseConfig.apiKey!=="YOUR_API_KEY"){
+  const app=initializeApp(firebaseConfig);
+  auth=getAuth(app);
+  db=getFirestore(app);
+  firebaseReady=true;
+  onAuthStateChanged(auth,async current=>{
+   user=current;
+   updateAuthUI();
+   if(user) await loadAppointments();
+  });
+ }
+} catch(error){
+ console.error("Firebase setup:",error);
+}
+
+const doctors=[
+ {id:"d1",name:"Dr. Ananya Sharma",degree:"MBBS, MD",
+  spec:"General Physician",fee:500,time:["09:00 AM","10:00 AM","11:00 AM","04:00 PM"],
+  image:"https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=500"},
+ {id:"d2",name:"Dr. Rahul Mehta",degree:"MBBS, DM",
+  spec:"Cardiologist",fee:800,time:["10:00 AM","11:00 AM","02:00 PM","05:00 PM"],
+  image:"https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=500"},
+ {id:"d3",name:"Dr. Priya Nair",degree:"MBBS, MD",
+  spec:"Dermatologist",fee:600,time:["09:00 AM","12:00 PM","03:00 PM"],
+  image:"https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=500"},
+ {id:"d4",name:"Dr. Arjun Rao",degree:"BDS, MDS",
+  spec:"Dentist",fee:400,time:["09:00 AM","11:00 AM","04:00 PM"],
+  image:"https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=500"},
+ {id:"d5",name:"Dr. Neha Kapoor",degree:"MBBS, DCH",
+  spec:"Pediatrician",fee:500,time:["10:00 AM","01:00 PM","05:00 PM"],
+  image:"https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=500"},
+ {id:"d6",name:"Dr. Vikram Singh",degree:"MBBS, MS",
+  spec:"Orthopedic Specialist",fee:700,time:["09:00 AM","12:00 PM","04:00 PM"],
+  image:"https://images.unsplash.com/photo-1622902046580-2b47f47f5471?w=500"},
+ {id:"d7",name:"Dr. Meera Joshi",degree:"MBBS, MS",
+  spec:"Eye Specialist",fee:550,time:["10:00 AM","02:00 PM","05:00 PM"],
+  image:"https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=500"}
+];
+
+const services=[
+ ["🩺","General Physician"],
+ ["❤️","Cardiologist"],
+ ["🧴","Dermatologist"],
+ ["🦷","Dentist"],
+ ["👶","Pediatrician"],
+ ["🦴","Orthopedic Specialist"],
+ ["👁️","Eye Specialist"]
+];
+
+const $=id=>document.getElementById(id);
+let selectedDoctor=null;
+let registerMode=false;
+
+function renderServices(){
+ $("servicesGrid").innerHTML=services.map(([icon,name])=>`
+ <div class="card service" data-service="${name}">
+ <div class="emoji">${icon}</div><h3>${name}</h3>
+ </div>`).join("");
+ document.querySelectorAll(".service").forEach(card=>{
+  card.onclick=()=>{
+   $("searchInput").value=card.dataset.service;
+   searchDoctors();
+   $("doctors").scrollIntoView();
+  };
+ });
+}
+
+function renderDoctors(list=doctors){
+ $("doctorGrid").innerHTML=list.map(d=>`
+ <div class="card doctor">
+ <img src="${d.image}" alt="${d.spec}" loading="lazy">
+ <h3>${d.name}</h3>
+ <p>${d.degree}</p>
+ <p>${d.spec}</p>
+ <p class="price">₹${d.fee} / consultation</p>
+ <p class="status">● Sample availability</p>
+ <p class="small">Slots: ${d.time.join(", ")}</p>
+ <button data-book="${d.id}">Book Appointment</button>
+ </div>`).join("") || "<p>No matching doctors found.</p>";
+
+ document.querySelectorAll("[data-book]").forEach(btn=>{
+  btn.onclick=()=>selectDoctor(btn.dataset.book);
+ });
+}
+
+function searchDoctors(){
+ const value=$("searchInput").value.toLowerCase().trim();
+ renderDoctors(doctors.filter(d=>
+  (d.name+" "+d.spec+" "+d.degree).toLowerCase().includes(value)
+ ));
+}
+
+function selectDoctor(id){
+ $("doctorSelect").value=id;
+ selectedDoctor=doctors.find(d=>d.id===id);
+ updateSlots();
+ $("booking").scrollIntoView();
+}
+
+function updateSlots(){
+ const id=$("doctorSelect").value;
+ const d=doctors.find(x=>x.id===id);
+ $("appointmentTime").innerHTML='<option value="">Select time</option>';
+ if(d) d.time.forEach(t=>{
+  $("appointmentTime").add(new Option(t,t));
+ });
+}
+$("doctorSelect").addEventListener("change",updateSlots);
+
+const today=new Date();
+const localDate=new Date(today.getTime()-today.getTimezoneOffset()*60000)
+ .toISOString().split("T")[0];
+$("appointmentDate").min=localDate;
+
+function updateAuthUI(){
+ $("authArea").innerHTML=user
+ ? `<span class="small">Hi, ${escapeHTML(user.displayName||user.email)}</span>
+ <button onclick="logout()">Logout</button>`
+ : `<button onclick="showAuth()">Login</button>`;
+ $("profileInfo").innerHTML=user
+ ? `<h3>Welcome, ${escapeHTML(user.displayName||"Patient")}</h3><p>${escapeHTML(user.email)}</p>`
+ : "Please log in to view your appointments.";
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+window.showAuth=()=>{$("authDialog").classList.remove("hidden")};
+window.closeAuth=()=>{$("authDialog").classList.add("hidden")};
+
+window.toggleAuthMode=()=>{
+ registerMode=!registerMode;
+ $("authTitle").textContent=registerMode?"Patient Registration":"Patient Login";
+ $("authSubmit").textContent=registerMode?"Create Account":"Login";
+ $("authNameField").classList.toggle("hidden",!registerMode);
+ $("authName").required=registerMode;
+ $("authMessage").textContent="";
+};
+
+$("authForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!firebaseReady){
+  $("authMessage").textContent="Please configure Firebase first.";
+  return;
+ }
+ const email=$("authEmail").value.trim();
+ const password=$("authPassword").value;
+ try{
+  if(registerMode){
+   const result=await createUserWithEmailAndPassword(auth,email,password);
+   await updateProfile(result.user,{displayName:$("authName").value.trim()});
+  }else{
+   await signInWithEmailAndPassword(auth,email,password);
+  }
+  $("authMessage").textContent="Success!";
+  closeAuth();
+ }catch(error){
+  $("authMessage").textContent=error.message;
+ }
+});
+
+window.logout=async()=>{
+ if(auth) await signOut(auth);
+};
+
+$("bookingForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const d=doctors.find(x=>x.id===$("doctorSelect").value);
+ if(!d){alert("Please select a doctor.");return}
+ const date=$("appointmentDate").value;
+ const time=$("appointmentTime").value;
+ if(date<localDate){alert("Choose a future date.");return}
+ const booking={
+  doctorId:d.id,doctor:d.name,specialization:d.spec,
+  date,time,patientName:$("patientName").value.trim(),
+  phone:$("patientPhone").value.trim(),
+  email:$("patientEmail").value.trim(),
+  consultation:$("consultationType").value,
+  reason:$("reason").value.trim(),
+  fee:d.fee,status:"Pending",createdAt:new Date().toISOString()
+ };
+ try{
+  if(firebaseReady){
+   if(!user){
+    alert("Please log in before booking.");
+    showAuth();return;
+   }
+   booking.uid=user.uid;
+   booking.createdAt=serverTimestamp();
+   const result=await addDoc(collection(db,"appointments"),booking);
+   showConfirmation(result.id,booking);
+   await loadAppointments();
+  }else{
+   const bookings=JSON.parse(localStorage.getItem("medicareDemoBookings")||"[]");
+   booking.id="DEMO-"+Date.now();
+   bookings.push(booking);
+   localStorage.setItem("medicareDemoBookings",JSON.stringify(bookings));
+   showConfirmation(booking.id,booking);
+   loadAppointments();
+  }
+ }catch(error){
+  alert("Booking failed: "+error.message);
+ }
+});
+
+function showConfirmation(id,b){
+ $("confirmation").classList.remove("hidden");
+ $("confirmation").innerHTML=`
+ <h3>✓ Appointment Request Created!</h3>
+ <p><b>Reference:</b> ${escapeHTML(id)}</p>
+ <p><b>Doctor:</b> ${escapeHTML(b.doctor)}</p>
+ <p><b>Date:</b> ${escapeHTML(b.date)}</p>
+ <p><b>Time:</b> ${escapeHTML(b.time)}</p>
+ <p><b>Patient:</b> ${escapeHTML(b.patientName)}</p>
+ <p><b>Fee:</b> ₹${b.fee}</p>
+ <p><b>Status:</b> Pending confirmation</p>`;
+ $("bookingForm").reset();
+ $("appointmentTime").innerHTML='<option value="">Select time</option>';
+ $("confirmation").scrollIntoView({behavior:"smooth"});
+}
+
+async function loadAppointments(){
+ let list=[];
+ try{
+  if(firebaseReady && user){
+   const q=query(collection(db,"appointments"),where("uid","==",user.uid));
+   const snap=await getDocs(q);
+   list=snap.docs.map(x=>({id:x.id,...x.data()}));
+  }else{
+   list=JSON.parse(localStorage.getItem("medicareDemoBookings")||"[]");
+  }
+  $("appointmentHistory").innerHTML=list.length?list.map(b=>`
+   <div class="appointment">
+    <b>${escapeHTML(b.doctor)}</b>
+    <p>${escapeHTML(b.date)} at ${escapeHTML(b.time)}</p>
+    <p>${escapeHTML(b.consultation||"In-person consultation")}</p>
+    <p>Status: ${escapeHTML(b.status)}</p>
+    ${b.status!=="Cancelled"?`<button class="outline" data-cancel="${escapeHTML(b.id)}">Cancel appointment</button>`:""}
+   </div>`).join(""):"<p>No appointments found.</p>";
+
+  document.querySelectorAll("[data-cancel]").forEach(btn=>{
+   btn.onclick=()=>cancelAppointment(btn.dataset.cancel);
+  });
+ }catch(error){
+  $("appointmentHistory").textContent="Unable to load appointments.";
+  console.error(error);
+ }
+}
+
+async function cancelAppointment(id){
+ if(!confirm("Cancel this appointment?"))return;
+ try{
+  if(firebaseReady && user){
+   await updateDoc(doc(db,"appointments",id),{status:"Cancelled"});
+  }else{
+   const list=JSON.parse(localStorage.getItem("medicareDemoBookings")||"[]");
+   const item=list.find(b=>b.id===id);
+   if(item)item.status="Cancelled";
+   localStorage.setItem("medicareDemoBookings",JSON.stringify(list));
+  }
+  await loadAppointments();
+ }catch(error){
+  alert("Cancellation failed: "+error.message);
+ }
+}
+
+renderServices();
+renderDoctors();
+updateAuthUI();
+loadAppointments();
+</script>
+</body>
+  </html>
+  
