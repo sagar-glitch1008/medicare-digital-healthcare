@@ -309,7 +309,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey:apiKey: "AIzaSyBowzANP_XTgtr42YkCQmlKlQTjyExWz5c",
+  apiKey: "AIzaSyBowzANP_XTgtr42YkCQmlKlQTjyExWz5c",
   authDomain: "medicare-550e0.firebaseapp.com",
   projectId: "medicare-550e0",
   storageBucket: "medicare-550e0.firebasestorage.app",
