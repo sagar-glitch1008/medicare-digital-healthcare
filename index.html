@@ -552,6 +552,7 @@ $("bookingForm").addEventListener("submit",async e=>{
  if(date<localDate){alert("Choose a future date.");return}
  const booking={
   doctorId:d.id,doctor:d.name,specialization:d.spec,
+   doctorUid:d.id==="d8" ? "Y0i65jW6i4QNyCu8kAH3tZvZPeI3" : null,
   date,time,patientName:$("patientName").value.trim(),
   phone:$("patientPhone").value.trim(),
   email:$("patientEmail").value.trim(),
