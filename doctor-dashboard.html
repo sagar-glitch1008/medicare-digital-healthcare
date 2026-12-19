@@ -1,1 +1,150 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediCare | Doctor Dashboard</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f2f7fc;margin:0;color:#183047}
+header{background:#0879d9;color:white;padding:20px;text-align:center}
+main{max-width:850px;margin:25px auto;padding:15px}
+.card{background:white;padding:20px;margin:15px 0;border-radius:12px;box-shadow:0 3px 12px #0001}
+input,button{padding:12px;margin:7px 0;border-radius:7px;border:1px solid #ccc}
+input{width:95%}
+button{background:#0879d9;color:white;border:0;cursor:pointer}
+.reject{background:#d93025}
+#dashboard{display:none}
+.status{font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+<h2>✚ MediCare</h2>
+<p>Doctor Dashboard — Chandrakanth Lakadi</p>
+</header>
+
+<main>
+<div class="card" id="login">
+<h3>Doctor Login</h3>
+<input id="email" type="email" placeholder="Doctor email">
+<input id="password" type="password" placeholder="Password">
+<button id="loginBtn">Login</button>
+<p id="message"></p>
+</div>
+
+<div id="dashboard">
+<div class="card">
+<h3>Welcome, Dr. Chandrakanth</h3>
+<button id="refreshBtn">Refresh Requests</button>
+<button id="logoutBtn">Logout</button>
+</div>
+<div id="requests"></div>
+</div>
+</main>
+
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}
+from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import {getFirestore,collection,query,where,getDocs,doc,updateDoc}
+from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyBowzANP_XTgtr42YkCQmlKlQTjyExWz5c",
+ authDomain: "medicare-550e0.firebaseapp.com",
+ projectId: "medicare-550e0",
+ storageBucket: "medicare-550e0.firebasestorage.app",
+ messagingSenderId: "1093876709091",
+ appId: "1:1093876709091:web:6a2bb9dc40098f97da77d6",
+ measurementId: "G-92EFNCFVPJ"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+const DOCTOR_UID="Y0i65jW6i4QNyCu8kAH3tZvZPeI3";
+
+const $=id=>document.getElementById(id);
+
+$("loginBtn").onclick=async()=>{
+ try{
+  $("message").textContent="Signing in...";
+  await signInWithEmailAndPassword(
+   auth,$("email").value,$("password").value
+  );
+ }catch(e){
+  $("message").textContent=e.message;
+ }
+};
+
+onAuthStateChanged(auth,user=>{
+ if(user && user.uid===DOCTOR_UID){
+  $("login").style.display="none";
+  $("dashboard").style.display="block";
+  loadRequests();
+ }else{
+  $("login").style.display="block";
+  $("dashboard").style.display="none";
+  if(user) signOut(auth);
+ }
+});
+
+async function loadRequests(){
+ $("requests").innerHTML="Loading appointments...";
+ try{
+  const q=query(
+   collection(db,"appointments"),
+   where("doctorUid","==",DOCTOR_UID)
+  );
+  const snap=await getDocs(q);
+  $("requests").innerHTML="";
+
+  if(snap.empty){
+   $("requests").innerHTML="<p>No appointment requests yet.</p>";
+   return;
+  }
+
+  snap.forEach(item=>{
+   const a=item.data();
+   const div=document.createElement("div");
+   div.className="card";
+   const heading=document.createElement("h3");
+   heading.textContent=a.patientName||"Patient";
+   div.appendChild(heading);
+
+   const details=document.createElement("p");
+   details.textContent="Date: "+a.date+" | Time: "+a.time+
+    " | Phone: "+a.phone+" | Email: "+a.email+
+    " | Status: "+a.status;
+   div.appendChild(details);
+
+   if(a.status==="Pending"){
+    ["Accepted","Rejected"].forEach(status=>{
+     const btn=document.createElement("button");
+     btn.textContent=status;
+     if(status==="Rejected")btn.className="reject";
+     btn.onclick=async()=>{
+      try{
+       await updateDoc(doc(db,"appointments",item.id),{status});
+       loadRequests();
+      }catch(e){alert(e.message)}
+     };
+     div.appendChild(btn);
+    });
+   }
+   $("requests").appendChild(div);
+  });
+ }catch(e){
+  $("requests").textContent="Could not load requests: "+e.message;
+ }
+}
+
+$("refreshBtn").onclick=loadRequests;
+$("logoutBtn").onclick=()=>signOut(auth);
+</script>
+</body>
+</html>
+
