@@ -409,8 +409,18 @@ const doctors=[
   image:"https://images.unsplash.com/photo-1622902046580-2b47f47f5471?w=500"},
  {id:"d7",name:"Dr. Meera Joshi",degree:"MBBS, MS",
   spec:"Eye Specialist",fee:550,time:["10:00 AM","02:00 PM","05:00 PM"],
-  image:"https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=500"}
-];
+  image:"https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=500"},
+
+ {
+  id:"d8",
+  name:"Chandrakanth Lakadi",
+  degree:"Demo Profile — Qualification Not Verified",
+  spec:"Dentist",
+  fee:0,
+  time:["10:00 AM","12:00 PM","04:00 PM"],
+  image:"chandrakanth.jpg",
+  demo:true
+ }
 
 const services=[
  ["🩺","General Physician"],
@@ -447,8 +457,8 @@ function renderDoctors(list=doctors){
  <h3>${d.name}</h3>
  <p>${d.degree}</p>
  <p>${d.spec}</p>
- <p class="price">₹${d.fee} / consultation</p>
- <p class="status">● Sample availability</p>
+ <p class="price">${d.demo ? "Demo Listing — No Real Fee" : "₹"+d.fee+" / consultation"}</p>
+ <p class="status">${d.demo ? "● Demo Profile — Verified" : "● Sample availability"}</p>
  <p class="small">Slots: ${d.time.join(", ")}</p>
  <button data-book="${d.id}">Book Appointment</button>
  </div>`).join("") || "<p>No matching doctors found.</p>";
