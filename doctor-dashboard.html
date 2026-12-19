@@ -30,6 +30,7 @@ button{background:#0879d9;color:white;border:0;cursor:pointer}
 <input id="email" type="email" placeholder="Doctor email">
 <input id="password" type="password" placeholder="Password">
 <button id="loginBtn">Login</button>
+<p><a href="#" id="forgotPassword">Forgot Password?</a></p>
 <p id="message"></p>
 </div>
 
@@ -46,7 +47,7 @@ button{background:#0879d9;color:white;border:0;cursor:pointer}
 <script type="module">
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,sendPasswordResetEmail}
 from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 import {getFirestore,collection,query,where,getDocs,doc,updateDoc}
 from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
@@ -68,7 +69,23 @@ const db=getFirestore(app);
 const DOCTOR_UID="Y0i65jW6i4QNyCu8kAH3tZvZPeI3";
 
 const $=id=>document.getElementById(id);
+$("forgotPassword").onclick=async(e)=>{
+ e.preventDefault();
 
+ const email=$("email").value.trim();
+
+ if(!email){
+  $("message").textContent="Enter your doctor email first.";
+  return;
+ }
+
+ try{
+  await sendPasswordResetEmail(auth,email);
+  $("message").textContent="Password reset email sent. Check your inbox and spam folder.";
+ }catch(error){
+  $("message").textContent=error.message;
+ }
+};
 $("loginBtn").onclick=async()=>{
  try{
   $("message").textContent="Signing in...";
