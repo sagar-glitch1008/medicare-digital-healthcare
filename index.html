@@ -569,6 +569,30 @@ $("bookingForm").addEventListener("submit",async e=>{
    booking.uid=user.uid;
    booking.createdAt=serverTimestamp();
    const result=await addDoc(collection(db,"appointments"),booking);
+    try {
+ const token = await user.getIdToken(true);
+
+ const response = await fetch(
+  "https://medicare-email-api-v2.rkalachimmad.workers.dev",
+  {
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json",
+    "Authorization":"Bearer "+token
+   },
+   body:JSON.stringify({
+    type:"new_appointment",
+    appointmentId:result.id
+   })
+  }
+ );
+
+ if(!response.ok){
+  throw new Error("Email notification failed");
+ }
+} catch(notificationError) {
+ alert("Appointment saved, but email notification failed.");
+    }
    showConfirmation(result.id,booking);
    await loadAppointments();
   }else{
